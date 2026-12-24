@@ -15,7 +15,7 @@ export const metadata = {
     url: 'https://adhdmirror.com',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Do I Have ADHD? — Free Adult Self-Assessment',
     description: 'A clinically-informed ADHD screening tool that goes beyond standard checklists. Covers masking, emotional dysregulation, and gives you a GP-ready summary. Free, private, 5 minutes.',
   },
