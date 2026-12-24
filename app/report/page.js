@@ -1,6 +1,17 @@
 import { Suspense } from 'react';
 import ReportPageInner from './ReportPageInner';
 
+export const metadata = {
+  title: 'Your Report',
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: {
+    canonical: 'https://adhdmirror.com/report',
+  },
+};
+
 export default function ReportPage() {
   return (
     <Suspense fallback={

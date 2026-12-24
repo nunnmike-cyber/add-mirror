@@ -4,6 +4,9 @@ import SiteFooter from '@/components/SiteFooter';
 export const metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy for ADHD Mirror — what information is collected, how it is stored, and your choices.',
+  alternates: {
+    canonical: 'https://adhdmirror.com/privacy',
+  },
 };
 
 const COLORS = {

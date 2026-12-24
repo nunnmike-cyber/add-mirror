@@ -1,11 +1,15 @@
-'use client';
-import { useState } from 'react';
 import Link from 'next/link';
 
 const COLORS = {
   cream: "#F9F5EE", warm: "#E8DCC8", ink: "#1A1410",
   accent: "#C4581A", muted: "#8A7A68", mutedLight: "#B5A48E",
 };
+
+const FOOTER_LINKS = [
+  { label: 'Articles', href: '/articles' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms of Service', href: '/terms' },
+];
 
 export default function SiteFooter() {
   return (
@@ -16,7 +20,7 @@ export default function SiteFooter() {
         </div>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, marginBottom: 20 }}>A free, clinically-informed ADHD self-assessment for adults.</p>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 24, flexWrap: 'wrap', marginBottom: 20 }}>
-          {[{ label: 'Privacy Policy', href: '/privacy' }, { label: 'Terms of Service', href: '/terms' }].map(link => (
+          {FOOTER_LINKS.map(link => (
             <Link key={link.href} href={link.href} style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, textDecoration: 'none', borderBottom: `1px solid ${COLORS.warm}`, paddingBottom: 1 }}>
               {link.label}
             </Link>
