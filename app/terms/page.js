@@ -4,6 +4,9 @@ import SiteFooter from '@/components/SiteFooter';
 export const metadata = {
   title: 'Terms of Service',
   description: 'Terms of service for ADHD Mirror.',
+  alternates: {
+    canonical: 'https://adhdmirror.com/terms',
+  },
 };
 
 const COLORS = {

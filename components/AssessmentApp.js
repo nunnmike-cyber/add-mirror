@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import { COLORS, SECTIONS, FREQUENCY_OPTIONS, GENDER_OPTIONS, AGE_OPTIONS } from '@/lib/constants';
 import {
   calculateClusterPercentages, calculateFullScore,
@@ -144,7 +144,6 @@ function ReportPreview({ onStart }) {
 
 // ── Intro Screen ──────────────────────────────────────────────────────────────
 function IntroScreen({ onStart }) {
-  const router = useRouter();
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 24px' }}>
       <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 32 }}>
@@ -191,14 +190,14 @@ function IntroScreen({ onStart }) {
         <ShareButton />
       </div>
       <div style={{ marginTop: 48, borderTop: `1px solid ${COLORS.warm}`, paddingTop: 32 }}>
-        <button onClick={() => router.push('/articles')}
-          style={{ background: 'transparent', border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '18px 24px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 14, width: '100%', textAlign: 'left' }}>
+        <Link href="/articles"
+          style={{ background: 'transparent', border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '18px 24px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 14, width: '100%', textAlign: 'left', textDecoration: 'none' }}>
           <span style={{ fontSize: 22, flexShrink: 0 }}>📚</span>
           <div>
             <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 16, fontWeight: 700, color: COLORS.ink, margin: 0 }}>Not ready to take the assessment yet?</p>
             <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, margin: '3px 0 0', lineHeight: 1.5 }}>Read our articles on ADHD in adults, masking, anxiety, and more →</p>
           </div>
-        </button>
+        </Link>
       </div>
     </div>
   );
@@ -346,14 +345,15 @@ export default function AssessmentApp() {
   const [answers, setAnswers] = useState({});
   const [context, setContext] = useState({});
   const [unlocked, setUnlocked] = useState(false);
-  const [checkingToken, setCheckingToken] = useState(true);
+  const [hydrated, setHydrated] = useState(false);
 
-  const searchParams = useSearchParams();
-
-  // ── Check for payment return ──
+  // Restore browser-only state after mount so the intro can be server-rendered.
+  // Query params are read from the URL here instead of useSearchParams(), which
+  // would force this prerendered route to bail out to client-side rendering.
   useEffect(() => {
-    const payment = searchParams.get('payment');
-    const token = searchParams.get('token');
+    const params = new URLSearchParams(window.location.search);
+    const payment = params.get('payment');
+    const token = params.get('token');
 
     const restoreSavedState = () => {
       const savedIndex = localStorage.getItem('adhd_mirror_section');
@@ -369,7 +369,6 @@ export default function AssessmentApp() {
       localStorage.setItem('adhd_mirror_unlocked', token);
       setUnlocked(true);
       restoreSavedState();
-      setCheckingToken(false);
     } else {
       const storedToken = localStorage.getItem('adhd_mirror_unlocked');
       if (storedToken) {
@@ -378,9 +377,9 @@ export default function AssessmentApp() {
       // Restore progress for everyone — so a refresh or accidental tab close
       // mid-test doesn't wipe someone's answers.
       restoreSavedState();
-      setCheckingToken(false);
     }
-  }, [searchParams]);
+    setHydrated(true);
+  }, []);
 
   // ── Save state to localStorage before Stripe redirect ──
   const saveStateBeforeRedirect = () => {
@@ -395,13 +394,13 @@ export default function AssessmentApp() {
   // with the empty initial state). This means a refresh mid-test resumes where
   // the person left off, and the paid report page can always find the answers.
   useEffect(() => {
-    if (checkingToken) return;
+    if (!hydrated) return;
     try {
       localStorage.setItem('adhd_mirror_section', sectionIndex.toString());
       localStorage.setItem('adhd_mirror_answers', JSON.stringify(answers));
       localStorage.setItem('adhd_mirror_context', JSON.stringify(context));
     } catch (_) {}
-  }, [answers, context, sectionIndex, checkingToken]);
+  }, [answers, context, sectionIndex, hydrated]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -440,14 +439,6 @@ export default function AssessmentApp() {
     localStorage.removeItem('adhd_mirror_answers');
     localStorage.removeItem('adhd_mirror_context');
   };
-
-  if (checkingToken) {
-    return (
-      <div style={{ minHeight: '100vh', background: COLORS.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, color: COLORS.muted }}>Loading your results…</p>
-      </div>
-    );
-  }
 
   const isResultsSection = currentSection.type === 'results';
 
