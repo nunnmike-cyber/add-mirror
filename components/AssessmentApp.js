@@ -159,8 +159,11 @@ function IntroScreen({ onStart }) {
       <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 32 }}>
         Free adult self-assessment
       </div>
-      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(32px, 6vw, 56px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.12, margin: '0 0 24px' }}>
-        Adult ADHD Self-Assessment<br /><span style={{ color: COLORS.accent, fontStyle: 'italic' }}>(ASRS v1.1) & Masking Check</span>
+      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(36px, 6.4vw, 60px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.08, margin: '0 0 24px' }}>
+        Adult ADHD Self‑Assessment
+        <span style={{ display: 'block', marginTop: 8, fontSize: '0.62em', lineHeight: 1.2, color: COLORS.accent, fontStyle: 'italic', fontWeight: 600 }}>
+          (ASRS v1.1) & Masking Check
+        </span>
       </h1>
       <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 19, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 20, maxWidth: 560 }}>
         A free self-assessment for adults worldwide who want a clearer picture of whether their experiences line up with how ADHD often presents. It asks about masking, emotional experience, and how ADHD presents differently across genders.
