@@ -27,7 +27,7 @@ export default function ArticlesPage() {
           Understanding ADHD
         </h1>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 17, lineHeight: 1.7, color: COLORS.muted, marginBottom: 48, maxWidth: 520 }}>
-          Honest, research-grounded articles from the ADHD Mirror Editorial Team to help you understand how ADHD actually presents in UK adults.
+          Honest, research-grounded articles from the ADHD Mirror Editorial Team to help you understand how ADHD actually presents in adults.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
           {ARTICLES.map((article) => (

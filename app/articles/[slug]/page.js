@@ -191,7 +191,7 @@ export default async function ArticlePage({ params }) {
             Ready to see where you land?
           </p>
           <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.muted, lineHeight: 1.6, margin: '0 0 20px' }}>
-            The free UK adult assessment gives you a WHO ASRS v1.1 score and masking breakdown in about 5 minutes. A printable GP-ready summary PDF is part of the optional £3.99 Full Report.
+            The free adult assessment gives you a WHO ASRS v1.1 score and masking breakdown in about 5 minutes. A printable doctor / clinician-ready summary PDF is part of the optional £3.99 (~$5 USD) Full Report.
           </p>
           <Link href="/" style={{ background: COLORS.accent, color: '#fff', border: 'none', borderRadius: 4, padding: '14px 28px', fontFamily: "'Playfair Display', Georgia, serif", fontSize: 16, fontWeight: 600, cursor: 'pointer', textDecoration: 'none', display: 'inline-block' }}>
             See if this sounds like you →

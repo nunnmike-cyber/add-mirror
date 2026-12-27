@@ -1,6 +1,6 @@
 # ADHD Mirror
 
-> A free UK adult ADHD self-assessment. Based on the WHO Adult ADHD Self-Report Scale (ASRS v1.1), developed with researchers at Harvard Medical School and NYU. ADHD Mirror is independent and is not affiliated with or endorsed by the WHO, Harvard Medical School, or the NHS.
+> A free adult ADHD self-assessment (ASRS v1.1) and masking check for visitors worldwide. Based on the WHO Adult ADHD Self-Report Scale (ASRS v1.1), developed with researchers at Harvard Medical School and NYU. ADHD Mirror is independent and is not affiliated with or endorsed by the WHO, Harvard Medical School, or the NHS.
 
 ADHD Mirror is a free tool that helps adults understand whether their experiences align with how ADHD presents clinically. It is not a diagnostic tool — it is a self-reflection and self-advocacy tool designed to help people have more informed conversations with their GP or psychiatrist.
 
@@ -11,7 +11,7 @@ ADHD Mirror is a free tool that helps adults understand whether their experience
 - Applies masking as an upward score modifier when high, to account for suppressed symptom presentation
 - Covers emotional dysregulation, executive dysfunction, hyperfocus, and functional impairment — not just inattention and hyperactivity
 - Free result: instant WHO ASRS v1.1 score and masking breakdown
-- Optional £3.99 Full Report: printable GP-ready summary PDF, GP conversation scripts, GAD-7/PHQ-9 screeners, archetype breakdown, and a UK Right to Choose / Access to Work guide
+- Optional £3.99 (~$5 USD) Full Report: printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, archetype breakdown, and tailored regional editions for UK (NHS GP, Right to Choose & Access to Work), US, and International users
 - Completely private — all scoring happens in the browser, nothing is stored or transmitted
 
 ## Who it is for
@@ -21,7 +21,7 @@ Adults who suspect they might have ADHD, have never been formally assessed, or f
 - Women and non-binary people with inattentive ADHD who have been overlooked by standard checklists
 - Adults seeking a late diagnosis
 - People who mask effectively and score low on simpler tools despite significant symptoms
-- Adults preparing for a GP conversation; a printable GP-ready summary is part of the optional Full Report
+- Adults preparing for a doctor or clinician conversation; a printable doctor / clinician-ready summary is part of the optional Full Report
 
 ## Assessment structure
 

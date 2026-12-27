@@ -5,7 +5,7 @@ import {
   calculateClusterPercentages, calculateFullScore,
   calculateImpairment, calculateDifferential
 } from '@/lib/scoring';
-import { UNDER_18_NOTICE } from '@/lib/site';
+import { FULL_REPORT_PRICE, REGIONAL_EDITIONS, UNDER_18_NOTICE } from '@/lib/site';
 
 // ── Share Button ──────────────────────────────────────────────────────────────
 function ShareButton() {
@@ -75,14 +75,14 @@ function PaidCTA({ onUnlockClick, location, compact }) {
   if (compact) {
     return (
       <div ref={trackedRef} style={{ marginTop: 32, background: COLORS.ink, borderRadius: 12, padding: '24px 28px', textAlign: 'center' }}>
-        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: '#D4C8B8', margin: '0 0 14px' }}>Your free score breakdown is above. Unlock the £3.99 Full Report for a printable GP-ready summary PDF, GP scripts, GAD-7/PHQ-9, archetype breakdown, and UK Right to Choose / Access to Work guidance.</p>
+        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: '#D4C8B8', margin: '0 0 14px' }}>Your free score breakdown is above. Unlock the {FULL_REPORT_PRICE} Full Report for a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9, archetype breakdown, and UK, US, or International editions.</p>
         <button
           onClick={() => onUnlockClick(location)}
           style={{ background: COLORS.accent, color: '#fff', border: 'none', borderRadius: 4, padding: '14px 28px', fontFamily: "'Playfair Display', Georgia, serif", fontSize: 15, fontWeight: 600, cursor: 'pointer' }}
           onMouseOver={e => e.currentTarget.style.background = COLORS.accentLight}
           onMouseOut={e => e.currentTarget.style.background = COLORS.accent}
         >
-          Unlock my full report — £3.99
+          Unlock my full report — {FULL_REPORT_PRICE}
         </button>
       </div>
     );
@@ -90,18 +90,19 @@ function PaidCTA({ onUnlockClick, location, compact }) {
 
   return (
     <div ref={trackedRef} style={{ marginTop: 36, marginBottom: 36, background: COLORS.ink, borderRadius: 12, padding: '36px 40px' }}>
-      <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accentLight, textTransform: 'uppercase', margin: '0 0 12px' }}>Optional £3.99 Full Report</p>
+      <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accentLight, textTransform: 'uppercase', margin: '0 0 12px' }}>Optional {FULL_REPORT_PRICE} Full Report</p>
       <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 28, fontWeight: 700, color: '#F9F5EE', margin: '0 0 16px', lineHeight: 1.2 }}>Preview what the Full Report unlocks</h3>
-      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, color: '#D4C8B8', lineHeight: 1.7, margin: '0 0 24px' }}>Your free results already include the WHO ASRS v1.1 score, masking breakdown, cluster scores, and next-step guidance. The optional Full Report adds a printable GP-ready summary PDF, GP conversation scripts, GAD-7/PHQ-9 screeners, an archetype breakdown, and a UK Right to Choose / Access to Work guide.</p>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, color: '#D4C8B8', lineHeight: 1.7, margin: '0 0 16px' }}>Your free results already include the WHO ASRS v1.1 score, masking breakdown, cluster scores, and next-step guidance. The optional Full Report adds a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, and an archetype breakdown.</p>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: '#D4C8B8', lineHeight: 1.7, margin: '0 0 24px' }}>{REGIONAL_EDITIONS}</p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 28 }}>
         {[
           '🪞 Your ADHD Archetype — a named profile that explains your pattern',
           '✦ Your profile in three words — personal and shareable',
           '💪 Strengths reframe — the other side of every cluster',
           '😰 Anxiety & mood screening — GAD-7 and PHQ-9 built in',
-          '🩺 GP-ready summary — a clean download to take to your appointment',
-          '🗣️ GP scripts — exact words to use in your appointment',
-          '⚖️ Workplace rights — reasonable adjustments and Access to Work',
+          '🩺 Doctor / clinician-ready summary — a clean download to take to your appointment',
+          '🗣️ Conversation scripts — exact words to use in your appointment',
+          '⚖️ Workplace rights — regional guidance, including UK Access to Work',
           '⬇️ Download as PDF — take it anywhere',
         ].map(f => (
           <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -115,7 +116,7 @@ function PaidCTA({ onUnlockClick, location, compact }) {
         onMouseOver={e => e.currentTarget.style.background = COLORS.accentLight}
         onMouseOut={e => e.currentTarget.style.background = COLORS.accent}
       >
-        Unlock my full report — £3.99
+        Unlock my full report — {FULL_REPORT_PRICE}
       </button>
       <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.mutedLight, marginTop: 12, textAlign: 'center' }}>🔒 Secure payment via Stripe · One-time only · No subscription</p>
     </div>
@@ -282,7 +283,7 @@ export default function ResultsScreen({ answers, context, onRestart, unlocked, o
     <div style={{ maxWidth: 720, margin: '0 auto', padding: '60px 24px 80px' }}>
       <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 16 }}>Your free results</div>
       <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.muted, lineHeight: 1.6, margin: '0 0 24px' }}>
-        This free breakdown includes your WHO ASRS v1.1 Part A screen, masking score, cluster percentages, functional impact, and suggested next steps. A printable GP-ready summary PDF is part of the optional £3.99 Full Report.
+        This free breakdown includes your WHO ASRS v1.1 Part A screen, masking score, cluster percentages, functional impact, and suggested next steps. A printable doctor / clinician-ready summary PDF is part of the optional {FULL_REPORT_PRICE} Full Report.
       </p>
 
       {context.age === 'Under 18' && (
@@ -434,7 +435,7 @@ export default function ResultsScreen({ answers, context, onRestart, unlocked, o
             <NextStep icon="💙" title="Talk to a parent, guardian, or GP" body="This tool is designed for adults (18+). Please speak with a parent, guardian, or GP about what you've found here. You don't have to figure this out on your own." />
           ) : (
             <>
-              {likelihood === 'High' && <NextStep icon="🩺" title="Speak to a professional" body="Your results suggest it's worth seeking a formal assessment. Ask your GP for a referral to a psychiatrist or clinical psychologist with ADHD experience. If you unlock the Full Report, you can print a GP-ready summary to take with you." />}
+              {likelihood === 'High' && <NextStep icon="🩺" title="Speak to a professional" body="Your results suggest it's worth seeking a formal assessment. Ask your doctor or clinician about a referral to a psychiatrist or clinical psychologist with ADHD experience. If you unlock the Full Report, you can print a doctor / clinician-ready summary to take with you. UK users can also use the NHS GP and Right to Choose edition." />}
               {likelihood === 'Moderate' && <NextStep icon="📋" title="Keep track of your experiences" body="Your results are in a borderline range. It may be worth journalling your symptoms for a few weeks and then speaking to your GP." />}
               {likelihood === 'Low' && <NextStep icon="🔍" title="Consider other explanations" body="Your results don't strongly suggest ADHD. However, anxiety, depression, sleep disorders, and burnout can all cause similar symptoms. If you're struggling, speak to your GP." />}
             </>
@@ -449,8 +450,8 @@ export default function ResultsScreen({ answers, context, onRestart, unlocked, o
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}>
           <span style={{ fontSize: 28, flexShrink: 0 }}>🔒</span>
           <div style={{ flex: 1 }}>
-            <h4 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 20, fontWeight: 700, color: COLORS.ink, margin: '0 0 8px' }}>Printable GP-ready summary — Full Report</h4>
-            <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.muted, lineHeight: 1.6, margin: 0 }}>A clean, printable GP-ready summary PDF of your results — scores, cluster breakdown, and clinical context — is included in the optional £3.99 Full Report.</p>
+            <h4 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 20, fontWeight: 700, color: COLORS.ink, margin: '0 0 8px' }}>Printable doctor / clinician-ready summary — Full Report</h4>
+            <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.muted, lineHeight: 1.6, margin: 0 }}>A clean, printable doctor / clinician-ready summary PDF of your results — scores, cluster breakdown, and clinical context — is included in the optional {FULL_REPORT_PRICE} Full Report.</p>
           </div>
         </div>
       </div>

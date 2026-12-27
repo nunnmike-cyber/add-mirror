@@ -1,41 +1,41 @@
 import SiteHeader from '@/components/SiteHeader';
-import { ASRS_ATTRIBUTION, FREE_OFFER, PAID_OFFER } from '@/lib/site';
+import { ASRS_ATTRIBUTION, FREE_OFFER, PAID_OFFER, REGIONAL_EDITIONS } from '@/lib/site';
 
 export const metadata = {
   metadataBase: new URL('https://adhdmirror.com'),
   title: {
-    default: 'UK Adult ADHD Self-Assessment — Free WHO ASRS v1.1 | ADHD Mirror',
+    default: 'Adult ADHD Self-Assessment (ASRS v1.1) & Masking Check | ADHD Mirror',
     template: '%s | ADHD Mirror',
   },
   description:
-    'Free UK adult ADHD self-assessment based on the WHO ASRS v1.1, with a masking score breakdown. Optional £3.99 Full Report includes a printable GP-ready summary PDF, GP scripts, GAD-7/PHQ-9, and UK Right to Choose guidance. Private, in-browser, about 5 minutes.',
+    'Free adult ADHD self-assessment based on the WHO ASRS v1.1, with a masking check and score breakdown. Optional £3.99 (~$5 USD) Full Report includes a printable doctor / clinician-ready summary PDF, with UK, US, and International editions. Private, in-browser, about 5 minutes.',
   keywords: [
-    'UK adult ADHD self-assessment',
+    'adult ADHD self-assessment',
+    'ASRS v1.1',
+    'ADHD masking check',
     'do I have ADHD',
-    'ADHD test adults UK',
-    'NHS ADHD GP',
-    'Right to Choose ADHD',
+    'ADHD test adults',
     'ADHD self assessment',
-    'ADHD quiz UK',
     'adult ADHD symptoms',
     'ADHD screening tool',
-    'ADHD masking',
     'inattentive ADHD',
     'WHO ASRS v1.1',
+    'NHS ADHD GP',
+    'Right to Choose ADHD',
   ],
   openGraph: {
-    title: 'UK Adult ADHD Self-Assessment — Free WHO ASRS v1.1',
+    title: 'Adult ADHD Self-Assessment (ASRS v1.1) & Masking Check',
     description:
-      'Free WHO ASRS v1.1 score and masking breakdown for UK adults. Optional £3.99 Full Report with a printable GP-ready summary, GP scripts, and Right to Choose guidance. Private and about 5 minutes.',
+      'Free WHO ASRS v1.1 score and masking breakdown for adults worldwide. Optional £3.99 (~$5 USD) Full Report with a printable doctor / clinician-ready summary and UK, US, and International editions.',
     type: 'website',
     url: 'https://adhdmirror.com',
     locale: 'en_GB',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'UK Adult ADHD Self-Assessment — Free WHO ASRS v1.1',
+    title: 'Adult ADHD Self-Assessment (ASRS v1.1) & Masking Check',
     description:
-      'Free WHO ASRS v1.1 score and masking breakdown for UK adults. Optional £3.99 Full Report with a printable GP-ready summary, GP scripts, and Right to Choose guidance.',
+      'Free WHO ASRS v1.1 score and masking breakdown for adults worldwide. Optional £3.99 (~$5 USD) Full Report with a printable doctor / clinician-ready summary and UK, US, and International editions.',
   },
 };
 
@@ -52,16 +52,16 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebApplication',
-              name: 'ADHD Mirror — UK Adult ADHD Self-Assessment',
+              name: 'ADHD Mirror — Adult ADHD Self-Assessment (ASRS v1.1) & Masking Check',
               url: 'https://adhdmirror.com',
-              description: `${FREE_OFFER} ${PAID_OFFER} ${ASRS_ATTRIBUTION}`,
+              description: `${FREE_OFFER} ${PAID_OFFER} ${REGIONAL_EDITIONS} ${ASRS_ATTRIBUTION}`,
               applicationCategory: 'HealthApplication',
               inLanguage: 'en-GB',
               offers: [
                 { '@type': 'Offer', name: 'Free score breakdown', price: '0', priceCurrency: 'GBP' },
                 { '@type': 'Offer', name: 'Full Report', price: '3.99', priceCurrency: 'GBP' },
               ],
-              audience: { '@type': 'Audience', audienceType: 'UK adults wondering if they have ADHD' },
+              audience: { '@type': 'Audience', audienceType: 'Adults wondering if they have ADHD' },
             }),
           }}
         />
@@ -85,7 +85,7 @@ export default function RootLayout({ children }) {
                   name: 'What is free, and what is in the £3.99 Full Report?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'The free assessment gives you an instant WHO ASRS v1.1 score and masking breakdown. The optional £3.99 Full Report adds a printable GP-ready summary PDF, GP conversation scripts, GAD-7 and PHQ-9 screeners, an archetype breakdown, and a UK Right to Choose / Access to Work guide.',
+                    text: 'The free assessment gives you an instant WHO ASRS v1.1 score and masking breakdown. The optional £3.99 (~$5 USD) Full Report adds a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7 and PHQ-9 screeners, an archetype breakdown, and tailored regional editions for UK (NHS GP, Right to Choose and Access to Work), US, and International users.',
                   },
                 },
                 {
@@ -117,7 +117,7 @@ export default function RootLayout({ children }) {
                   name: 'What should I do if my results suggest I might have ADHD?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Start by speaking to your GP. If you unlock the optional Full Report, you can print a GP-ready summary to take to that appointment. In England, you can also ask about NHS Right to Choose.',
+                    text: 'Start by speaking to a doctor or clinician. If you unlock the optional Full Report, you can print a doctor / clinician-ready summary to take to that appointment. UK visitors can also use the NHS GP, Right to Choose, and Access to Work edition.',
                   },
                 },
                 {
@@ -125,7 +125,7 @@ export default function RootLayout({ children }) {
                   name: 'Can adults be diagnosed with ADHD for the first time?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Yes. Many adults reach their 30s, 40s, or even later before receiving an ADHD diagnosis. Adult diagnosis is increasingly common and recognised by the NHS.',
+                    text: 'Yes. Many adults reach their 30s, 40s, or even later before receiving an ADHD diagnosis. Adult diagnosis is increasingly recognised, including by the NHS in the UK.',
                   },
                 },
               ],

@@ -13,8 +13,10 @@ import { trackPurchase } from '@/lib/analytics';
 import {
   ASRS_ATTRIBUTION,
   FREE_OFFER,
+  FULL_REPORT_PRICE,
   NON_AFFILIATION,
   PAID_OFFER,
+  REGIONAL_EDITIONS,
   UNDER_18_NOTICE,
 } from '@/lib/site';
 
@@ -88,7 +90,7 @@ function ReportPreview({ onStart }) {
           A score breakdown built around <em style={{ fontStyle: 'italic', color: COLORS.accent }}>you</em>
         </h2>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.muted, lineHeight: 1.7, maxWidth: 520, margin: '0 auto' }}>
-          The free assessment gives you an instant WHO ASRS v1.1 score and masking breakdown. A printable GP-ready summary PDF is part of the optional £3.99 Full Report.
+          The free assessment gives you an instant WHO ASRS v1.1 score and masking breakdown. A printable doctor / clinician-ready summary PDF is part of the optional {FULL_REPORT_PRICE} Full Report.
         </p>
       </div>
       <div style={{ maxWidth: 600, margin: '0 auto', background: COLORS.paper, border: `2px solid ${COLORS.warm}`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 6px 32px rgba(26,20,16,0.10)' }}>
@@ -127,8 +129,8 @@ function ReportPreview({ onStart }) {
           <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid ${COLORS.warm}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ fontSize: 18 }}>🩺</span>
             <div>
-              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 2 }}>Optional £3.99 Full Report</div>
-              <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.muted }}>Unlock a printable GP-ready summary PDF, GP conversation scripts, GAD-7/PHQ-9 screeners, archetype breakdown, and UK Right to Choose / Access to Work guidance.</div>
+              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 2 }}>Optional {FULL_REPORT_PRICE} Full Report</div>
+              <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.muted }}>Unlock a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, and an archetype breakdown.</div>
             </div>
           </div>
         </div>
@@ -155,16 +157,19 @@ function IntroScreen({ onStart }) {
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 24px' }}>
       <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 32 }}>
-        Free UK adult ADHD self-assessment
+        Free adult self-assessment
       </div>
-      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.05, margin: '0 0 24px' }}>
-        Do I have<br /><span style={{ color: COLORS.accent, fontStyle: 'italic' }}>ADHD?</span>
+      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(32px, 6vw, 56px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.12, margin: '0 0 24px' }}>
+        Adult ADHD Self-Assessment<br /><span style={{ color: COLORS.accent, fontStyle: 'italic' }}>(ASRS v1.1) & Masking Check</span>
       </h1>
-      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 19, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 20, maxWidth: 540 }}>
-        A UK adult ADHD self-assessment for people considering a conversation with an NHS GP, including those exploring Right to Choose in England. It asks about masking, emotional experience, and how ADHD presents differently across genders.
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 19, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 20, maxWidth: 560 }}>
+        A free self-assessment for adults worldwide who want a clearer picture of whether their experiences line up with how ADHD often presents. It asks about masking, emotional experience, and how ADHD presents differently across genders.
       </p>
-      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 32, maxWidth: 540 }}>
-        <strong>Free:</strong> instant WHO ASRS v1.1 score and masking breakdown. <strong>Optional £3.99 Full Report:</strong> printable GP-ready summary PDF, GP conversation scripts, GAD-7/PHQ-9 screeners, archetype breakdown, and a UK Right to Choose / Access to Work guide.
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 16, maxWidth: 560 }}>
+        <strong>Free:</strong> instant WHO ASRS v1.1 score and masking breakdown. <strong>Optional {FULL_REPORT_PRICE} Full Report:</strong> printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, and archetype breakdown.
+      </p>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 32, maxWidth: 560 }}>
+        {REGIONAL_EDITIONS}
       </p>
       <div style={{ marginBottom: 12 }}>
         <button onClick={onStart}
@@ -188,12 +193,12 @@ function IntroScreen({ onStart }) {
           <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.inkLight, margin: 0, lineHeight: 1.55 }}>{FREE_OFFER} Cluster scores, functional impact, and next-step guidance are included.</p>
         </div>
         <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '14px 16px' }}>
-          <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, margin: '0 0 6px' }}>Optional £3.99 Full Report</p>
+          <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, margin: '0 0 6px' }}>Optional {FULL_REPORT_PRICE} Full Report</p>
           <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.inkLight, margin: 0, lineHeight: 1.55 }}>{PAID_OFFER}</p>
         </div>
       </div>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 56 }}>
-        {[{ icon: '🔒', text: 'Answers stay in your browser' }, { icon: '🇬🇧', text: 'UK / NHS GP context' }, { icon: '⏱', text: '~5 minutes' }].map((item) => (
+        {[{ icon: '🔒', text: 'Answers stay in your browser' }, { icon: '🌍', text: 'UK, US & International editions' }, { icon: '⏱', text: '~5 minutes' }].map((item) => (
           <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: 8, background: COLORS.paper, border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '8px 16px', fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.inkLight }}>
             <span>{item.icon}</span><span>{item.text}</span>
           </div>

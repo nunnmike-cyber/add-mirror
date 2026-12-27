@@ -25,7 +25,7 @@ export default function SiteFooter() {
           ADHD <span style={{ color: COLORS.accent, fontStyle: 'italic' }}>Mirror</span>
         </div>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, marginBottom: 12 }}>
-          An independent UK adult ADHD self-assessment. Free WHO ASRS v1.1 score and masking breakdown.
+          An independent adult ADHD self-assessment for visitors worldwide. Free WHO ASRS v1.1 score and masking breakdown.
         </p>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.muted, lineHeight: 1.6, maxWidth: 600, margin: '0 auto 16px' }}>
           {ASRS_ATTRIBUTION}

@@ -3,6 +3,7 @@ import SiteFooter from '@/components/SiteFooter';
 import {
   ASRS_ATTRIBUTION,
   EDITORIAL_TEAM,
+  FULL_REPORT_PRICE,
   LAST_REVIEWED_LABEL,
   NON_AFFILIATION,
   SOURCES,
@@ -12,7 +13,7 @@ import {
 export const metadata = {
   title: 'About ADHD Mirror',
   description:
-    'ADHD Mirror is an independent UK project offering a free adult ADHD self-assessment based on the WHO ASRS v1.1, plus an optional Full Report. Methodology, editorial standards, and sources.',
+    'ADHD Mirror is an independent adult ADHD self-reflection resource for visitors worldwide, based on the WHO ASRS v1.1, with an optional Full Report. Methodology, editorial standards, and sources.',
   alternates: {
     canonical: 'https://adhdmirror.com/about',
   },
@@ -29,10 +30,10 @@ const COLORS = {
 };
 
 const SOURCE_LIST = [
-  SOURCES.nhsAdultAdhd,
-  SOURCES.niceNg87,
   SOURCES.asrsHarvard,
   SOURCES.kessler2005,
+  SOURCES.niceNg87,
+  SOURCES.nhsAdultAdhd,
   SOURCES.nhsChoices,
   SOURCES.accessToWork,
 ];
@@ -54,9 +55,9 @@ export default function AboutPage() {
           By {EDITORIAL_TEAM} · Last reviewed {LAST_REVIEWED_LABEL}
         </p>
         <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.8, color: COLORS.inkLight }}>
-          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '0 0 12px' }}>An independent UK project</h2>
+          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '0 0 12px' }}>An independent resource for visitors worldwide</h2>
           <p>
-            ADHD Mirror is an independent UK resource for adults who want a clearer picture of whether their experiences line up with how ADHD often presents in adulthood. It is written for people considering a conversation with an NHS GP, including those exploring Right to Choose in England. The same assessment and optional report also support readers in the US and elsewhere, with region-specific doctor and workplace wording.
+            ADHD Mirror is an independent adult ADHD self-reflection resource built for visitors worldwide. It helps adults see whether their experiences line up with how ADHD often presents, and prepare for a conversation with a doctor or clinician. The optional Full Report includes tailored regional editions for UK, US, and International users. UK visitors can use the NHS GP, Right to Choose, and Access to Work guidance immediately.
           </p>
           <p>{NON_AFFILIATION}</p>
 
@@ -65,7 +66,7 @@ export default function AboutPage() {
             The assessment itself is free. After you finish, you receive an instant WHO ASRS v1.1 score and a masking breakdown, plus cluster scores, functional impact, and next-step guidance.
           </p>
           <p>
-            An optional £3.99 Full Report unlocks a printable GP-ready summary PDF, GP conversation scripts, GAD-7 and PHQ-9 screeners, an archetype breakdown, and a UK Right to Choose / Access to Work guide. The printable GP summary is part of that paid report.
+            An optional {FULL_REPORT_PRICE} Full Report unlocks a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7 and PHQ-9 screeners, an archetype breakdown, and tailored regional editions for UK, US, and International users. The printable summary is part of that paid report.
           </p>
 
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '32px 0 12px' }}>Methodology</h2>
@@ -77,15 +78,15 @@ export default function AboutPage() {
             The masking layer is ADHD Mirror’s own addition. It asks about compensatory effort — working harder to appear organised, feeling depleted by the end of the day, and hiding inner chaos — and can raise the overall score when masking is high, because standard checklists often miss people who have learned to cope in public.
           </p>
           <p>
-            Archetype insights, GP scripts, and the workplace guide in the Full Report are also ADHD Mirror’s own additions. They are written to help adults prepare for a conversation with a clinician. They are not diagnostic instruments.
+            Archetype insights, conversation scripts, and the workplace guide in the Full Report are also ADHD Mirror’s own additions. They are written to help adults prepare for a conversation with a clinician. They are not diagnostic instruments.
           </p>
 
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '32px 0 12px' }}>Editorial standards</h2>
           <p>
-            Articles and site copy are produced by the {EDITORIAL_TEAM}. We write in British English, distinguish screening from diagnosis, and cite official UK and primary sources where a claim depends on them. Pages show a last-reviewed date so readers can see when the material was last checked.
+            Articles and site copy are produced by the {EDITORIAL_TEAM}. We write in British English, distinguish screening from diagnosis, and cite the WHO ASRS v1.1 alongside primary clinical references. For UK guidance we also cite official sources such as the NHS adult ADHD pages and NICE guideline NG87. Pages show a last-reviewed date so readers can see when the material was last checked.
           </p>
           <p>
-            We do not present ADHD Mirror as an NHS service, a WHO product, or a Harvard Medical School tool. Where we mention those organisations, it is to identify the origin of the ASRS v1.1 or to point readers toward official UK healthcare information.
+            We do not present ADHD Mirror as an NHS service, a WHO product, or a Harvard Medical School tool. Where we mention those organisations, it is to identify the origin of the ASRS v1.1 or to point readers toward official clinical or UK healthcare information.
           </p>
 
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '32px 0 12px' }}>Sources we cite</h2>
@@ -106,7 +107,7 @@ export default function AboutPage() {
 
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, color: COLORS.ink, margin: '32px 0 12px' }}>Not a diagnosis</h2>
           <p>
-            ADHD Mirror is a self-reflection tool only. It does not provide medical advice, a clinical diagnosis, or any form of professional assessment. Only a qualified clinician can diagnose ADHD. If your results raise concerns, speak to your GP.
+            ADHD Mirror is a self-reflection tool only. It does not provide medical advice, a clinical diagnosis, or any form of professional assessment. Only a qualified clinician can diagnose ADHD. If your results raise concerns, speak to a doctor or clinician.
           </p>
           <p>{UNDER_18_NOTICE}</p>
         </div>
