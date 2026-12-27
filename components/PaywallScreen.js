@@ -32,7 +32,7 @@ export default function PaywallScreen({ onUnlock }) {
     { icon: '✦', label: 'Your profile in three words', desc: 'A shareable, personal distillation of your top three signals' },
     { icon: '💪', label: 'Strengths reframe', desc: 'Every cluster reframed positively — the other side of the picture' },
     { icon: '📋', label: 'Full score band analysis', desc: 'Detailed written interpretation of every cluster score' },
-    { icon: '😰', label: 'Anxiety & mood screening', desc: 'GAD-7 and PHQ-9 built in, with GP-ready framing' },
+    { icon: '😰', label: 'Anxiety & mood screening', desc: 'GAD-7 and PHQ-9 built in, with wording you can take to a GP' },
     { icon: '🩺', label: 'GP self-advocacy scripts', desc: 'Exact words to use — including what to say if they push back' },
     { icon: '⚖️', label: 'Workplace rights guide', desc: 'Reasonable adjustments, Access to Work, and how to frame it without disclosing' },
     { icon: '⬇️', label: 'Download as PDF', desc: 'Take it to appointments, share with a trusted person, or keep for reference' },

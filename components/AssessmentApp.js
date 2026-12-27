@@ -9,6 +9,16 @@ import {
 import ResultsScreen from './ResultsScreen';
 import PaywallScreen from './PaywallScreen';
 import SiteFooter from './SiteFooter';
+import { trackPurchase } from '@/lib/analytics';
+import {
+  ASRS_ATTRIBUTION,
+  FREE_OFFER,
+  FULL_REPORT_PRICE,
+  NON_AFFILIATION,
+  PAID_OFFER,
+  REGIONAL_EDITIONS,
+  UNDER_18_NOTICE,
+} from '@/lib/site';
 
 // ── Progress Bar ──────────────────────────────────────────────────────────────
 function ProgressBar({ current, total }) {
@@ -75,12 +85,12 @@ function ReportPreview({ onStart }) {
   return (
     <div style={{ marginTop: 64, marginBottom: 8 }}>
       <div style={{ textAlign: 'center', marginBottom: 28 }}>
-        <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 10 }}>What you will receive</div>
+        <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 10 }}>Free results, with an optional Full Report</div>
         <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(24px, 4vw, 34px)', fontWeight: 700, color: COLORS.ink, margin: '0 0 10px', lineHeight: 1.2 }}>
-          A report built around <em style={{ fontStyle: 'italic', color: COLORS.accent }}>you</em>
+          A score breakdown built around <em style={{ fontStyle: 'italic', color: COLORS.accent }}>you</em>
         </h2>
-        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.muted, lineHeight: 1.7, maxWidth: 460, margin: '0 auto' }}>
-          Not a single score. A full breakdown across seven symptom clusters, a personal written profile, and a GP-ready summary you can actually use.
+        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.muted, lineHeight: 1.7, maxWidth: 520, margin: '0 auto' }}>
+          The free assessment gives you an instant WHO ASRS v1.1 score and masking breakdown. A printable doctor / clinician-ready summary PDF is part of the optional {FULL_REPORT_PRICE} Full Report.
         </p>
       </div>
       <div style={{ maxWidth: 600, margin: '0 auto', background: COLORS.paper, border: `2px solid ${COLORS.warm}`, borderRadius: 14, overflow: 'hidden', boxShadow: '0 6px 32px rgba(26,20,16,0.10)' }}>
@@ -119,8 +129,8 @@ function ReportPreview({ onStart }) {
           <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid ${COLORS.warm}`, display: 'flex', alignItems: 'center', gap: 12 }}>
             <span style={{ fontSize: 18 }}>🩺</span>
             <div>
-              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 2 }}>GP-ready summary included</div>
-              <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.muted }}>Download a clinical summary with scores, cluster breakdown and differential flags — ready to take to your doctor.</div>
+              <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, marginBottom: 2 }}>Optional {FULL_REPORT_PRICE} Full Report</div>
+              <div style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.muted }}>Unlock a printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, and an archetype breakdown.</div>
             </div>
           </div>
         </div>
@@ -147,13 +157,22 @@ function IntroScreen({ onStart }) {
   return (
     <div style={{ maxWidth: 680, margin: '0 auto', padding: '60px 24px' }}>
       <div style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 11, letterSpacing: '0.2em', color: COLORS.accent, textTransform: 'uppercase', marginBottom: 32 }}>
-        Free Self-Assessment
+        Free adult self-assessment
       </div>
-      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(42px, 7vw, 72px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.05, margin: '0 0 24px' }}>
-        Do I have<br /><span style={{ color: COLORS.accent, fontStyle: 'italic' }}>ADHD?</span>
+      <h1 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(36px, 6.4vw, 60px)', fontWeight: 700, color: COLORS.ink, lineHeight: 1.08, margin: '0 0 24px' }}>
+        Adult ADHD Self‑Assessment
+        <span style={{ display: 'block', marginTop: 8, fontSize: '0.62em', lineHeight: 1.2, color: COLORS.accent, fontStyle: 'italic', fontWeight: 600 }}>
+          (ASRS v1.1) & Masking Check
+        </span>
       </h1>
-      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 19, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 32, maxWidth: 540 }}>
-        This isn't just another checklist. A more honest, more complete assessment — one that asks about masking, emotional experience, and how ADHD presents differently across genders.
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 19, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 20, maxWidth: 560 }}>
+        A free self-assessment for adults worldwide who want a clearer picture of whether their experiences line up with how ADHD often presents. It asks about masking, emotional experience, and how ADHD presents differently across genders.
+      </p>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 16, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 16, maxWidth: 560 }}>
+        <strong>Free:</strong> instant WHO ASRS v1.1 score and masking breakdown. <strong>Optional {FULL_REPORT_PRICE} Full Report:</strong> printable doctor / clinician-ready summary PDF, conversation scripts, GAD-7/PHQ-9 screeners, and archetype breakdown.
+      </p>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, lineHeight: 1.7, color: COLORS.inkLight, marginBottom: 32, maxWidth: 560 }}>
+        {REGIONAL_EDITIONS}
       </p>
       <div style={{ marginBottom: 12 }}>
         <button onClick={onStart}
@@ -166,14 +185,23 @@ function IntroScreen({ onStart }) {
       <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.mutedLight, marginBottom: 48, marginTop: 0 }}>
         This won't diagnose you — but it will give you something real to work with.
       </p>
-      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: COLORS.tealPale, border: `1px solid ${COLORS.tealLight}`, borderRadius: 6, padding: '10px 16px', marginBottom: 28 }}>
-        <span style={{ fontSize: 16 }}>🏛️</span>
-        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.teal, margin: 0, fontWeight: 600 }}>
-          Scoring based on ASRS v1.1 Part A methodology (WHO & Harvard Medical School), with additional research on masking and gender differences
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: COLORS.tealPale, border: `1px solid ${COLORS.tealLight}`, borderRadius: 6, padding: '12px 16px', marginBottom: 20 }}>
+        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.teal, margin: 0, lineHeight: 1.6 }}>
+          {ASRS_ATTRIBUTION} ADHD Mirror’s masking questions are our own addition.
         </p>
       </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12, marginBottom: 28 }}>
+        <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '14px 16px' }}>
+          <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, margin: '0 0 6px' }}>Free</p>
+          <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.inkLight, margin: 0, lineHeight: 1.55 }}>{FREE_OFFER} Cluster scores, functional impact, and next-step guidance are included.</p>
+        </div>
+        <div style={{ background: COLORS.paper, border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '14px 16px' }}>
+          <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 13, fontWeight: 700, color: COLORS.ink, margin: '0 0 6px' }}>Optional {FULL_REPORT_PRICE} Full Report</p>
+          <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.inkLight, margin: 0, lineHeight: 1.55 }}>{PAID_OFFER}</p>
+        </div>
+      </div>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginBottom: 56 }}>
-        {[{ icon: '🔒', text: 'Completely private' }, { icon: '🧠', text: 'Clinically informed' }, { icon: '⏱', text: '~5 minutes' }].map((item) => (
+        {[{ icon: '🔒', text: 'Answers stay in your browser' }, { icon: '🌍', text: 'UK, US & International editions' }, { icon: '⏱', text: '~5 minutes' }].map((item) => (
           <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: 8, background: COLORS.paper, border: `1px solid ${COLORS.warm}`, borderRadius: 8, padding: '8px 16px', fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.inkLight }}>
             <span>{item.icon}</span><span>{item.text}</span>
           </div>
@@ -182,7 +210,7 @@ function IntroScreen({ onStart }) {
       <ReportPreview onStart={onStart} />
       <div style={{ marginTop: 32, maxWidth: 480, background: COLORS.tealPale, border: `1px solid ${COLORS.tealLight}`, borderRadius: 8, padding: '14px 18px' }}>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.teal, margin: 0, lineHeight: 1.6 }}>
-          <strong>Under 18?</strong> This tool was designed with adults in mind, but you're welcome to use it. If your results raise questions, please talk to a parent, carer, or another trusted adult.
+          <strong>Under 18?</strong> {UNDER_18_NOTICE}
         </p>
       </div>
       <div style={{ marginTop: 32, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -198,6 +226,15 @@ function IntroScreen({ onStart }) {
             <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, margin: '3px 0 0', lineHeight: 1.5 }}>Read our articles on ADHD in adults, masking, anxiety, and more →</p>
           </div>
         </Link>
+      </div>
+      <div style={{ marginTop: 40, paddingTop: 28, borderTop: `1px solid ${COLORS.warm}` }}>
+        <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 16, fontWeight: 700, color: COLORS.ink, margin: '0 0 10px' }}>How this assessment is built</p>
+        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, lineHeight: 1.7, margin: '0 0 10px' }}>
+          {ASRS_ATTRIBUTION} The free result uses the ASRS v1.1 Part A screen plus ADHD Mirror’s own masking layer.
+        </p>
+        <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 13, color: COLORS.muted, lineHeight: 1.7, margin: 0 }}>
+          {NON_AFFILIATION} Read more on the <Link href="/about" style={{ color: COLORS.accent }}>About</Link> page.
+        </p>
       </div>
     </div>
   );
@@ -247,18 +284,33 @@ function ContextScreen({ onNext }) {
 function QuestionRow({ question, value, onChange, index }) {
   const [hovered, setHovered] = useState(null);
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '14px 16px', background: value !== undefined ? COLORS.accentPale : index % 2 === 0 ? COLORS.paper : 'transparent', borderRadius: 6, transition: 'background 0.15s', border: `1px solid ${value !== undefined ? COLORS.accentLight + '44' : 'transparent'}` }}>
-      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.inkLight, lineHeight: 1.5, flex: 1, margin: 0, paddingRight: 16 }}>{question.text}</p>
-      <div style={{ display: 'flex', gap: 4 }}>
+    <div className="question-row" style={{ padding: '14px 12px', background: value !== undefined ? COLORS.accentPale : index % 2 === 0 ? COLORS.paper : 'transparent', borderRadius: 6, transition: 'background 0.15s', border: `1px solid ${value !== undefined ? COLORS.accentLight + '44' : 'transparent'}` }}>
+      <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 15, color: COLORS.inkLight, lineHeight: 1.5, margin: '0 0 12px' }}>{question.text}</p>
+      <div className="answer-scale" role="group" aria-label="How often this happens">
         {FREQUENCY_OPTIONS.map((opt, i) => {
           const selected = value === opt.value;
           const isHovered = hovered === opt.value;
           return (
-            <button key={opt.value} onClick={() => onChange(opt.value)}
-              onMouseEnter={() => setHovered(opt.value)} onMouseLeave={() => setHovered(null)}
-              title={opt.label}
-              style={{ width: 32, height: 32, borderRadius: '50%', border: `2px solid ${selected ? COLORS.accent : isHovered ? COLORS.accentLight : COLORS.warm}`, background: selected ? COLORS.accent : isHovered ? COLORS.accentPale : 'transparent', cursor: 'pointer', transition: 'all 0.12s', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 12, fontWeight: 700, color: selected ? '#fff' : COLORS.mutedLight }}>{i + 1}</span>
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => onChange(opt.value)}
+              onMouseEnter={() => setHovered(opt.value)}
+              onMouseLeave={() => setHovered(null)}
+              aria-label={`${i + 1} ${opt.label}`}
+              aria-pressed={selected}
+              className="answer-option"
+            >
+              <span
+                className="answer-circle"
+                style={{
+                  border: `2px solid ${selected ? COLORS.accent : isHovered ? COLORS.accentLight : COLORS.warm}`,
+                  background: selected ? COLORS.accent : isHovered ? COLORS.accentPale : 'transparent',
+                }}
+              >
+                <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 12, fontWeight: 700, color: selected ? '#fff' : COLORS.mutedLight }}>{i + 1}</span>
+              </span>
+              <span className="answer-label" style={{ color: selected ? COLORS.accent : COLORS.muted }}>{opt.label}</span>
             </button>
           );
         })}
@@ -286,14 +338,7 @@ function QuestionSection({ section, answers, onChange, onNext, onBack, isLast })
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginBottom: 12, padding: '0 16px' }}>
-        <div style={{ flex: 1 }} />
-        <div style={{ width: 176, display: 'flex', justifyContent: 'space-between' }}>
-          <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 10, color: COLORS.mutedLight, letterSpacing: '0.06em', textTransform: 'uppercase' }}>1 · {FREQUENCY_OPTIONS[0].label}</span>
-          <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 10, color: COLORS.mutedLight, letterSpacing: '0.06em', textTransform: 'uppercase' }}>5 · {FREQUENCY_OPTIONS[FREQUENCY_OPTIONS.length - 1].label}</span>
-        </div>
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
         {section.questions.map((q, i) => (
           <QuestionRow key={q.id} question={q} value={answers[q.id]} onChange={(val) => onChange(q.id, val)} index={i} />
         ))}
@@ -368,6 +413,7 @@ export default function AssessmentApp() {
       // Stripe only redirects here on successful payment — trust it directly
       localStorage.setItem('adhd_mirror_unlocked', token);
       setUnlocked(true);
+      trackPurchase({ transactionId: token });
       restoreSavedState();
     } else {
       const storedToken = localStorage.getItem('adhd_mirror_unlocked');
@@ -432,9 +478,7 @@ export default function AssessmentApp() {
   const handleRestart = () => {
     setAnswers({});
     setContext({});
-    setUnlocked(false);
     setSectionIndex(0);
-    localStorage.removeItem('adhd_mirror_unlocked');
     localStorage.removeItem('adhd_mirror_section');
     localStorage.removeItem('adhd_mirror_answers');
     localStorage.removeItem('adhd_mirror_context');
@@ -444,7 +488,50 @@ export default function AssessmentApp() {
 
   return (
     <div style={{ minHeight: '100vh', background: COLORS.cream, fontFamily: "'Lora', Georgia, serif" }}>
-      <style>{`* { box-sizing: border-box; } body { margin: 0; } button { outline: none; } button:focus-visible { outline: 2px solid ${COLORS.accent}; outline-offset: 2px; }`}</style>
+      <style>{`
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        button { outline: none; }
+        button:focus-visible { outline: 2px solid ${COLORS.accent}; outline-offset: 2px; }
+        .answer-scale {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 6px;
+          width: 100%;
+        }
+        .answer-option {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+          background: transparent;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          min-width: 0;
+        }
+        .answer-circle {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.12s;
+        }
+        .answer-label {
+          font-family: 'Lora', Georgia, serif;
+          font-size: 10px;
+          line-height: 1.2;
+          text-align: center;
+          width: 100%;
+          overflow-wrap: anywhere;
+        }
+        @media (min-width: 480px) {
+          .answer-label { font-size: 11px; }
+          .answer-circle { width: 36px; height: 36px; }
+        }
+      `}</style>
       {showProgress && <ProgressBar current={sectionIndex - 1} total={questionSections.length} />}
       {currentSection.type === 'intro' && <IntroScreen onStart={goNext} />}
       {currentSection.type === 'context' && <ContextScreen onNext={(ctx) => { setContext(ctx); goNext(); }} />}

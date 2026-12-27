@@ -21,6 +21,12 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: 'https://adhdmirror.com/about',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
     ...articleUrls,
     {
       url: 'https://adhdmirror.com/privacy',
