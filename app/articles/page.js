@@ -27,7 +27,7 @@ export default function ArticlesPage() {
           Understanding ADHD
         </h1>
         <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 17, lineHeight: 1.7, color: COLORS.muted, marginBottom: 48, maxWidth: 520 }}>
-          Honest, research-grounded articles to help you understand how ADHD actually presents in adults.
+          Honest, research-grounded articles from the ADHD Mirror Editorial Team to help you understand how ADHD actually presents in UK adults.
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
           {ARTICLES.map((article) => (
@@ -40,7 +40,7 @@ export default function ArticlesPage() {
                   <p style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 14, color: COLORS.muted, margin: '0 0 10px', lineHeight: 1.5 }}>
                     {article.subtitle}
                   </p>
-                  <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.mutedLight }}>{article.readTime}</span>
+                  <span style={{ fontFamily: "'Lora', Georgia, serif", fontSize: 12, color: COLORS.mutedLight }}>{article.readTime} · ADHD Mirror Editorial Team · Last reviewed December 2026</span>
                 </div>
                 <span style={{ color: COLORS.accent, fontSize: 20, flexShrink: 0, marginTop: 2 }}>→</span>
               </div>

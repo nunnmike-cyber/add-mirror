@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { SECTIONS } from '@/lib/constants';
 import { calculateClusterPercentages, calculateFullScore, calculateImpairment, calculateDifferential } from '@/lib/scoring';
+import { trackPurchase } from '@/lib/analytics';
 
 const COLORS = {
   ink: '#1A1410', inkLight: '#3D2E22', accent: '#C4581A', accentLight: '#D4793A',
@@ -622,6 +623,7 @@ export default function ReportPage() {
           if (await verifyToken(token)) {
             localStorage.setItem('adhd_mirror_unlocked', token);
             justVerified = token;
+            trackPurchase({ transactionId: token });
           }
         } catch (err) {
           console.error('Token verification failed:', err);
